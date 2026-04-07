@@ -19,10 +19,15 @@
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/trang-chu'/>">Trang chủ</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/gioi-thieu'/>">Giới thiệu</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/san-pham'/>">Bất động sản</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/phu-kien'/>">Phụ kiện</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/tin-tuc'/>">Tin tức</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/lien-he'/>">Liên hệ</a></li>
                 </ul>
                 <div class="header-actions d-flex align-items-center">
+                    <a class="cart-pill mr-2" href="<c:url value='/phu-kien/gio-hang'/>">
+                        <i class="fa fa-shopping-cart mr-1"></i> Giỏ hàng
+                        <span class="cart-count">${cartCount}</span>
+                    </a>
                     <security:authorize access="isAnonymous()">
                         <a class="btn btn-outline-success btn-sm mr-2" href="<c:url value='/login'/>">Đăng nhập</a>
                         <a class="btn btn-success btn-sm" href="<c:url value='/lien-he'/>">Nhận tư vấn</a>

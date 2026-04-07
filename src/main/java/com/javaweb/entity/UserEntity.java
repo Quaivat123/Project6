@@ -41,12 +41,26 @@ public class UserEntity extends BaseEntity {
             inverseJoinColumns = @JoinColumn(name = "buildingid"))
     private List<BuildingEntity> buildingEntities = new ArrayList<>();
 
+    @ManyToMany
+    @JoinTable(name = "assignmentcustomer",
+            joinColumns = @JoinColumn(name = "staffid"),
+            inverseJoinColumns = @JoinColumn(name = "customerid"))
+    private List<CustomerEntity> customerEntities = new ArrayList<>();
+
     public List<BuildingEntity> getBuildingEntities() {
         return buildingEntities;
     }
 
     public void setBuildingEntities(List<BuildingEntity> buildingEntities) {
         this.buildingEntities = buildingEntities;
+    }
+
+    public List<CustomerEntity> getCustomerEntities() {
+        return customerEntities;
+    }
+
+    public void setCustomerEntities(List<CustomerEntity> customerEntities) {
+        this.customerEntities = customerEntities;
     }
 
 //    @OneToMany(mappedBy="users", fetch = FetchType.LAZY)

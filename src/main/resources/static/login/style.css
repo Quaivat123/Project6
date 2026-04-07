@@ -1,94 +1,103 @@
 body#LoginForm {
-	background-image:
-		url("https://hdwallsource.com/img/2014/9/blur-26347-27038-hd-wallpapers.jpg");
-	background-repeat: no-repeat;
-	background-position: center;
-	background-size: cover;
-	padding: 10px;
+	margin: 0;
+	min-height: 100vh;
+	background:
+		radial-gradient(circle at 15% 20%, rgba(13, 110, 253, 0.22), transparent 45%),
+		radial-gradient(circle at 85% 80%, rgba(25, 135, 84, 0.18), transparent 42%),
+		linear-gradient(145deg, #e9f1ff 0%, #eef8f2 100%);
+	font-family: "Manrope", "Segoe UI", sans-serif;
+	color: #0f172a;
 }
 
-.form-heading {
+.login-shell {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.login-surface {
+	width: 100%;
+	max-width: 460px;
+	background: rgba(255, 255, 255, 0.88);
+	border: 1px solid #dce8f8;
+	border-radius: 26px;
+	box-shadow: 0 22px 52px rgba(15, 23, 42, 0.12);
+	padding: 30px;
+	backdrop-filter: blur(8px);
+}
+
+.login-brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 22px;
+}
+
+.logo-dot {
+	width: 50px;
+	height: 50px;
+	border-radius: 14px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	color: #fff;
-	font-size: 23px;
+	font-weight: 800;
+	background: linear-gradient(135deg, #198754, #0d6efd);
 }
 
-.panel h2 {
-	color: #444444;
-	font-size: 18px;
-	margin: 0 0 8px 0;
+.login-brand h1 {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 800;
 }
 
-.panel p {
-	color: #777777;
+.login-brand p {
+	margin: 4px 0 0;
+	color: #64748b;
 	font-size: 14px;
-	margin-bottom: 30px;
-	line-height: 24px;
+}
+
+.login-form label {
+	font-weight: 700;
+	margin-bottom: 8px;
 }
 
 .login-form .form-control {
-	background: #f7f7f7 none repeat scroll 0 0;
-	border: 1px solid #d4d4d4;
-	border-radius: 4px;
-	font-size: 14px;
-	height: 50px;
-	line-height: 50px;
+	border-radius: 12px;
+	border: 1px solid #d4e2f3;
+	min-height: 46px;
 }
 
-.main-div {
-	background: #ffffff none repeat scroll 0 0;
-	border-radius: 2px;
-	margin: 10px auto 30px;
-	max-width: 38%;
-	padding: 50px 70px 70px 71px;
+.login-form .form-control:focus {
+	border-color: #7ca9ff;
+	box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
 }
 
-.login-form .form-group {
-	margin-bottom: 10px;
+.login-form .btn {
+	border-radius: 12px;
+	font-weight: 700;
 }
 
-.login-form {
+.login-links {
+	margin-top: 16px;
 	text-align: center;
 }
 
-.forgot a {
-	color: #777777;
-	font-size: 14px;
+.login-links a {
+	color: #0d6efd;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.login-links a:hover {
 	text-decoration: underline;
 }
 
-.login-form  .btn.btn-primary {
-	background: #f0ad4e none repeat scroll 0 0;
-	border-color: #f0ad4e;
-	color: #ffffff;
-	font-size: 14px;
-	width: 100%;
-	height: 50px;
-	line-height: 50px;
-	padding: 0;
-}
-
-.forgot {
-	text-align: left;
-	margin-bottom: 30px;
-}
-
-.botto-text {
-	color: #ffffff;
-	font-size: 14px;
-	margin: auto;
-}
-
-.login-form .btn.btn-primary.reset {
-	background: #ff9900 none repeat scroll 0 0;
-}
-
-.back {
-	text-align: left;
-	margin-top: 10px;
-}
-
-.back a {
-	color: #444444;
-	font-size: 13px;
-	text-decoration: none;
+@media (max-width: 576px) {
+	.login-surface {
+		padding: 22px;
+		border-radius: 20px;
+	}
 }

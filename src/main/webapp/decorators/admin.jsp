@@ -4,6 +4,9 @@
 <html>
 <head>
 	<title><dec:title default="Trang chủ" /></title>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<base href="<c:url value='/admin/'/>" />
 
 	<link rel="stylesheet" href="assets/css/bootstrap.min.css" />
     <link rel="stylesheet" href="font-awesome/4.5.0/css/font-awesome.min.css" />

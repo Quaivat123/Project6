@@ -10,7 +10,7 @@
                         <small class="d-block text-muted">Kết nối khách hàng với bất động sản phù hợp</small>
                     </span>
                 </div>
-                <p class="footer-text">Nền tảng giới thiệu, quản lý và tư vấn bất động sản hiện đại, phù hợp cho khách hàng mua ở, đầu tư và thuê văn phòng.</p>
+                <p class="footer-text">Nền tảng giới thiệu, quản lý và tư vấn bất động sản hiện đại, đồng thời hỗ trợ bán thêm phụ kiện, gói decor và đồ bàn giao cho từng tòa nhà.</p>
             </div>
             <div class="col-md-4 mb-4 mb-md-0">
                 <h5 class="footer-title">Thông tin liên hệ</h5>
@@ -22,15 +22,15 @@
                 <h5 class="footer-title">Điều hướng nhanh</h5>
                 <ul class="footer-links list-unstyled mb-0">
                     <li><a href="<c:url value='/trang-chu'/>">Trang chủ</a></li>
-                    <li><a href="<c:url value='/gioi-thieu'/>">Giới thiệu</a></li>
                     <li><a href="<c:url value='/san-pham'/>">Danh sách bất động sản</a></li>
-                    <li><a href="<c:url value='/tin-tuc'/>">Tin tức thị trường</a></li>
+                    <li><a href="<c:url value='/phu-kien'/>">Phụ kiện bàn giao</a></li>
+                    <li><a href="<c:url value='/phu-kien/gio-hang'/>">Giỏ hàng</a></li>
                     <li><a href="<c:url value='/lien-he'/>">Liên hệ tư vấn</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom pt-4 mt-4">
-            <span>© 2026 SkyLand. Giao diện web đã được chỉnh lại để khớp backend Spring Boot/JSP của dự án.</span>
+            <span>© 2026 SkyLand. Bản nâng cấp đã bổ sung trang phụ kiện, giỏ hàng, đặt hàng và bảng staff theo dõi tòa nhà/khách hàng.</span>
         </div>
     </div>
 </footer>

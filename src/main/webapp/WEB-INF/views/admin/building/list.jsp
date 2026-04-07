@@ -30,6 +30,11 @@
         <!-- /.page-header -->
 
         <div class="row">
+            <div class="col-xs-12" style="margin-bottom: 15px;">
+                <a class="btn btn-warning" href="/admin/staff-overview">
+                    <i class="ace-icon fa fa-users"></i> Xem bảng staff phụ trách
+                </a>
+            </div>
             <div class="col-xs-12" >
                 <div class="widget-box ui-sortable-handle" bis_skin_checked="1">
                     <div class="widget-header" bis_skin_checked="1">
@@ -401,7 +406,7 @@
                 var row = '';
                 $.each(response.data, function (index, item) {
                     row += '<tr>';
-                    row += '<td class="text-center"><input type="checkbox" value=' + item.staffId + ' id="checkbox_' + item.staffid + ' class = "check-box-element" ' + item.checked + '/></td>';
+                    row += '<td class="text-center"><input type="checkbox" value="' + item.staffId + '" id="checkbox_' + item.staffId + '" class="check-box-element" ' + item.checked + ' /></td>';
                     row += '<td class="text-center">' + item.fullName + '</td>';
                     row += '</tr>';
 
@@ -426,9 +431,7 @@
             return $(this).val();
         }).get();
         data['staffs'] = staffs;
-        if(data['staffs'] != ''){
-            assignmentBuildingForStaff(data);
-        }
+        assignmentBuildingForStaff(data);
         console.log("ok");
     })
 
@@ -440,7 +443,8 @@
             contentType: "application/json",
             dataType: "JSON",
             success: function (response) {
-                console.log("Success");
+                $('#assignmentBuildingModal').modal('hide');
+                window.location.reload();
             },
             error: function (response) {
                 console.info("Giao không thành công")
@@ -477,7 +481,8 @@
             contentType: "application/json",
             dataType: "JSON",
             success: function (response) {
-                console.log("Success");
+                $('#assignmentBuildingModal').modal('hide');
+                window.location.reload();
             },
             error: function (response) {
                 console.log("Fail");

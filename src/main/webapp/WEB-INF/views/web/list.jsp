@@ -6,7 +6,7 @@
     <div class="container">
         <span class="eyebrow">DANH SÁCH BẤT ĐỘNG SẢN</span>
         <h1>Kho dữ liệu tòa nhà và mặt bằng</h1>
-        <p>Tìm nhanh theo khu vực, tên tòa nhà hoặc mức giá để ra danh sách phù hợp.</p>
+        <p>Tìm nhanh theo khu vực, diện tích, giá thuê và đi tiếp sang trang chi tiết hoặc phụ kiện đi kèm.</p>
     </div>
 </section>
 
@@ -18,7 +18,7 @@
                     <label>Tên tòa nhà</label>
                     <input name="name" value="${modelSearch.name}" class="form-control" placeholder="Nhập tên cần tìm"/>
                 </div>
-                <div class="col-md-3 mb-3">
+                <div class="col-md-2 mb-3">
                     <label>Khu vực</label>
                     <select name="district" class="form-control">
                         <option value="">Tất cả khu vực</option>
@@ -35,14 +35,28 @@
                     <label>Giá từ</label>
                     <input name="rentPriceFrom" value="${modelSearch.rentPriceFrom}" class="form-control" placeholder="VNĐ"/>
                 </div>
-                <div class="col-md-2 mb-3 d-flex align-items-end">
+                <div class="col-md-2 mb-3">
+                    <label>Giá đến</label>
+                    <input name="rentPriceTo" value="${modelSearch.rentPriceTo}" class="form-control" placeholder="VNĐ"/>
+                </div>
+                <div class="col-md-1 mb-3 d-flex align-items-end">
                     <button class="btn btn-success btn-block" type="submit">Lọc</button>
+                </div>
+                <div class="col-12 mt-2">
+                    <div class="checkbox-group light-checkbox-group">
+                        <c:forEach var="item" items="${typeCodes}">
+                            <label class="checkbox-pill checkbox-light">
+                                <input type="checkbox" name="typeCode" value="${item.key}"/>
+                                <span>${item.value}</span>
+                            </label>
+                        </c:forEach>
+                    </div>
                 </div>
             </form>
         </div>
         <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
             <h2 class="mb-2 mb-md-0">Kết quả phù hợp</h2>
-            <span class="result-count">Hiển thị <strong>${fn:length(buildingResults)}</strong> bất động sản</span>
+            <span class="result-count">Tìm thấy <strong>${resultCount}</strong> bất động sản</span>
         </div>
         <div class="row">
             <c:choose>
@@ -67,9 +81,10 @@
                                         <li><strong>Phí dịch vụ:</strong> <c:out value="${empty item.serviceFee ? 'Liên hệ để biết thêm' : item.serviceFee}"/></li>
                                         <li><strong>Môi giới:</strong> ${item.brokerageFee}%</li>
                                     </ul>
-                                    <div class="property-bottom mt-3">
-                                        <a class="btn btn-outline-success btn-sm" href="<c:url value='/lien-he'/>">Liên hệ xem nhà</a>
-                                        <a href="tel:${item.managerPhone}" class="phone-link"><i class="fa fa-phone"></i> ${item.managerPhone}</a>
+                                    <div class="property-actions mt-3">
+                                        <a class="btn btn-success btn-sm mr-2 mb-2" href="<c:url value='/san-pham'/>/${item.id}">Xem chi tiết</a>
+                                        <a class="btn btn-outline-success btn-sm mr-2 mb-2" href="<c:url value='/phu-kien'/>?buildingId=${item.id}">Xem phụ kiện</a>
+                                        <a class="phone-link mb-2" href="tel:${item.managerPhone}"><i class="fa fa-phone"></i> ${item.managerPhone}</a>
                                     </div>
                                 </div>
                             </div>

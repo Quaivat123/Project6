@@ -4,12 +4,15 @@
 <html>
 <head>
     <title><dec:title default="Đăng nhập" /></title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
 	<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
 	<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-	<link href="style.css" rel="stylesheet" type="text/css" media="all"/>
+	<link href="<c:url value='/login/style.css'/>" rel="stylesheet" type="text/css" media="all"/>
 </head>
-<body id="LoginForm" style="background-color: #2c7659">
+<body id="LoginForm">
     <dec:body/>
 </body>
 </html>

@@ -7,30 +7,30 @@
         <div class="row align-items-center">
             <div class="col-lg-6 mb-4 mb-lg-0">
                 <span class="eyebrow">NỀN TẢNG BẤT ĐỘNG SẢN</span>
-                <h1 class="hero-title">Tìm bất động sản phù hợp nhanh hơn, rõ thông tin hơn</h1>
-                <p class="hero-desc">Khám phá danh sách tòa nhà, văn phòng và mặt bằng cho thuê với dữ liệu được lấy trực tiếp từ hệ thống backend em đã xây dựng.</p>
+                <h1 class="hero-title">Chốt bất động sản nhanh hơn với dữ liệu rõ ràng và phụ kiện đi kèm</h1>
+                <p class="hero-desc">Bản nâng cấp này không chỉ hiển thị danh sách tòa nhà từ backend hiện có mà còn thêm trang Phụ kiện, giỏ hàng và luồng đặt mua các gói bàn giao nội thất/decor cho từng dự án.</p>
                 <div class="hero-actions">
-                    <a class="btn btn-success btn-lg mr-3" href="<c:url value='/san-pham'/>">Xem danh sách</a>
-                    <a class="btn btn-outline-light btn-lg" href="<c:url value='/lien-he'/>">Nhận tư vấn</a>
+                    <a class="btn btn-success btn-lg mr-3" href="<c:url value='/san-pham'/>">Xem bất động sản</a>
+                    <a class="btn btn-outline-light btn-lg" href="<c:url value='/phu-kien'/>">Xem phụ kiện</a>
                 </div>
                 <div class="hero-stats row mt-4">
                     <div class="col-4">
-                        <strong>100+</strong>
-                        <span>Tin đăng</span>
+                        <strong>${fn:length(featuredBuildings)}+</strong>
+                        <span>Tòa nhà nổi bật</span>
+                    </div>
+                    <div class="col-4">
+                        <strong>${fn:length(featuredAccessories)}+</strong>
+                        <span>Gói bàn giao</span>
                     </div>
                     <div class="col-4">
                         <strong>24/7</strong>
-                        <span>Hỗ trợ</span>
-                    </div>
-                    <div class="col-4">
-                        <strong>Top</strong>
-                        <span>Khu vực đẹp</span>
+                        <span>Tư vấn</span>
                     </div>
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="hero-card">
-                    <h3 class="section-card-title">Tìm kiếm nhanh</h3>
+                    <h3 class="section-card-title">Tìm kiếm nhanh bất động sản</h3>
                     <form action="<c:url value='/san-pham'/>" method="get" class="search-form-grid">
                         <div class="form-group mb-3">
                             <label>Tên tòa nhà / dự án</label>
@@ -66,7 +66,7 @@
                         </div>
                         <div class="search-full d-flex flex-wrap">
                             <button class="btn btn-success mr-2 mb-2" type="submit">Tìm bất động sản</button>
-                            <a class="btn btn-outline-secondary mb-2" href="<c:url value='/san-pham'/>">Xem toàn bộ</a>
+                            <a class="btn btn-outline-secondary mb-2" href="<c:url value='/phu-kien'/>">Khám phá phụ kiện</a>
                         </div>
                     </form>
                 </div>
@@ -79,8 +79,8 @@
     <div class="container">
         <div class="section-heading text-center">
             <span class="eyebrow text-success">NỔI BẬT</span>
-            <h2>Dữ liệu đang có trong hệ thống</h2>
-            <p>Danh sách dưới đây được render từ backend hiện tại, giúp giao diện bám sát dữ liệu em đã xây dựng.</p>
+            <h2>Tòa nhà đang có trong hệ thống</h2>
+            <p>Danh sách dưới đây được render trực tiếp từ backend hiện tại, đồng thời đã thêm link sang trang chi tiết để xem sâu hơn.</p>
         </div>
         <div class="row">
             <c:forEach var="item" items="${featuredBuildings}">
@@ -97,9 +97,12 @@
                                 <span><i class="fa fa-expand"></i> ${item.floorArea} m²</span>
                                 <span><i class="fa fa-th-large"></i> ${item.rentArea}</span>
                             </div>
-                            <div class="property-bottom">
+                            <div class="property-bottom property-bottom-stack">
                                 <strong><fmt:formatNumber value="${item.rentPrice}" type="number" groupingUsed="true"/> VNĐ</strong>
-                                <a href="<c:url value='/san-pham'/>">Xem thêm</a>
+                                <div class="d-flex flex-wrap mt-2">
+                                    <a class="btn btn-outline-success btn-sm mr-2 mb-2" href="<c:url value='/san-pham'/>/${item.id}">Xem chi tiết</a>
+                                    <a class="btn btn-light btn-sm mb-2" href="<c:url value='/phu-kien'/>?buildingId=${item.id}">Phụ kiện đi kèm</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -111,40 +114,80 @@
 
 <section class="section-block section-muted">
     <div class="container">
+        <div class="section-heading text-center">
+            <span class="eyebrow text-success">PHỤ KIỆN BÀN GIAO</span>
+            <h2>Gợi ý phụ kiện để upsell theo từng tòa nhà</h2>
+            <p>Trang mới cho phép xem sản phẩm, thêm vào giỏ hàng và đặt mua như một website bán hàng thực tế.</p>
+        </div>
+        <div class="row">
+            <c:forEach var="item" items="${featuredAccessories}">
+                <div class="col-md-6 col-lg-3 mb-4">
+                    <div class="accessory-card h-100">
+                        <div class="accessory-thumb accessory-thumb-${item.id % 4}">
+                            <span class="accessory-tag">${item.category}</span>
+                        </div>
+                        <div class="accessory-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="mini-code">${item.productCode}</span>
+                                <span class="stock-chip">Còn ${item.stock}</span>
+                            </div>
+                            <h3>${item.name}</h3>
+                            <p class="accessory-desc">${item.shortDescription}</p>
+                            <div class="accessory-meta">
+                                <span><i class="fa fa-home"></i> ${empty item.buildingName ? 'Nhiều dự án' : item.buildingName}</span>
+                                <span><i class="fa fa-tags"></i> ${item.room}</span>
+                            </div>
+                            <div class="property-bottom mt-3">
+                                <strong><fmt:formatNumber value="${item.price}" type="number" groupingUsed="true"/> VNĐ</strong>
+                                <a href="<c:url value='/phu-kien'/>/${item.id}">Xem sản phẩm</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </c:forEach>
+        </div>
+        <div class="text-center mt-3">
+            <a class="btn btn-success btn-lg" href="<c:url value='/phu-kien'/>">Mở trang phụ kiện đầy đủ</a>
+        </div>
+    </div>
+</section>
+
+<section class="section-block bg-white">
+    <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-5 mb-4 mb-lg-0">
-                <span class="eyebrow text-success">VÌ SAO CHỌN SKYLAND</span>
-                <h2>Giao diện được làm lại theo đúng flow của website bất động sản</h2>
-                <p>Thầy ưu tiên bố cục dễ nhìn, hợp đề tài, có form tìm kiếm, danh sách sản phẩm và các khối giới thiệu rõ ràng để em dễ phát triển tiếp.</p>
+                <span class="eyebrow text-success">VÌ SAO BẢN NÂNG CẤP NÀY HỢP ĐỀ TÀI</span>
+                <h2>Frontend đã khớp hơn với flow bán bất động sản thực tế</h2>
+                <p>Không chỉ có danh sách tòa nhà, bản này còn có trang chi tiết, gợi ý phụ kiện phù hợp theo tòa nhà, giỏ hàng và bảng staff để theo dõi vận hành.</p>
             </div>
             <div class="col-lg-7">
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <div class="feature-box">
                             <i class="fa fa-search"></i>
-                            <h4>Tìm kiếm rõ ràng</h4>
-                            <p>Form lọc bám đúng tên field từ backend như name, district, areaFrom, rentPriceTo, typeCode.</p>
+                            <h4>Trang chi tiết rõ ràng</h4>
+                            <p>Mỗi tòa nhà có trang riêng, hiển thị thông tin cho thuê, người phụ trách và gợi ý phụ kiện liên quan.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-box">
+                            <i class="fa fa-shopping-cart"></i>
+                            <h4>Flow mua hàng hoàn chỉnh</h4>
+                            <p>Danh sách sản phẩm, chi tiết sản phẩm, giỏ hàng, cập nhật số lượng và tạo đơn hàng đã khép kín.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="feature-box">
+                            <i class="fa fa-users"></i>
+                            <h4>Theo dõi staff</h4>
+                            <p>Admin có thêm bảng staff để biết ai đang phụ trách tòa nhà nào và khách hàng nào.</p>
                         </div>
                     </div>
                     <div class="col-md-6 mb-3">
                         <div class="feature-box">
                             <i class="fa fa-database"></i>
-                            <h4>Khớp dữ liệu</h4>
-                            <p>Card sản phẩm đang hiển thị trực tiếp từ service và response của hệ thống hiện tại.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <div class="feature-box">
-                            <i class="fa fa-mobile"></i>
-                            <h4>Responsive</h4>
-                            <p>Layout dùng Bootstrap nên xem tốt trên laptop, máy tính bảng và điện thoại.</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <div class="feature-box">
-                            <i class="fa fa-pencil"></i>
-                            <h4>Dễ chỉnh tiếp</h4>
-                            <p>Cấu trúc JSP gọn lại để em hoặc thầy chỉnh thêm trang chi tiết, lọc nâng cao hay form liên hệ sau này.</p>
+                            <h4>Rõ thay đổi BE/DB</h4>
+                            <p>Đã tách rõ phần cần thêm ở backend và database để em dễ trình bày khi báo cáo bài.</p>
                         </div>
                     </div>
                 </div>

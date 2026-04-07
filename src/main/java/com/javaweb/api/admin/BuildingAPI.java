@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController(value = "buildingAPIOfAdmin")
 @RequestMapping("/api/building")
-public class  BuildingAPI {
+public class BuildingAPI {
 
     @Autowired
     private BuildingService buildingService;
@@ -28,46 +28,37 @@ public class  BuildingAPI {
 
     @PostMapping
     public BuildingDTO addOrUpdateBuilding(@RequestBody BuildingDTO buildingDTO) {
-        // xuong Db cap nhat hoac them
         return buildingDTO;
     }
 
     @DeleteMapping("/{ids}")
-    public void deleteBuilding(@PathVariable List<Long> ids) {
-        // Xuong Db de xoa building theo danh sach id gui ve
-
+    public ResponseDTO deleteBuilding(@PathVariable List<Long> ids) {
         rentAreaRepository.deleteByIdIn(ids);
         buildingService.deleteBuildingById(ids);
-
+        ResponseDTO responseDTO = new ResponseDTO();
+        responseDTO.setMessage("success");
+        responseDTO.setDetail("Xóa tòa nhà thành công.");
+        return responseDTO;
     }
 
     @GetMapping("/{id}/staffs")
     public ResponseDTO listStaffs(@PathVariable Long id) {
-        ResponseDTO result = buildingService.listStaffs(id);
-        return result;
+        return buildingService.listStaffs(id);
     }
 
     @PostMapping("/assignment")
-    public void updateAssignmentBuilding(@RequestBody AssignmentBuildingDTO assignmentBuildingDTO) {
-        System.out.println("Ok");
+    public ResponseDTO updateAssignmentBuilding(@RequestBody AssignmentBuildingDTO assignmentBuildingDTO) {
+        return buildingService.updateAssignmentBuilding(assignmentBuildingDTO);
     }
-
 
     @GetMapping("/test/{id}")
     public String testFindById(@PathVariable Long id) {
-        System.out.println("==== BẮT ĐẦU TEST VỚI ID: " + id + " ====");
         try {
-            // Gọi thẳng repository để kiểm tra, bỏ qua service
             BuildingEntity building = buildingRepository.findById(id)
                     .orElseThrow(() -> new EntityNotFoundException("findById KHÔNG TÌM THẤY building với id: " + id));
-
-            System.out.println("==== TEST API: TÌM THẤY building: " + building.getName() + " ====");
             return "OK! TÌM THẤY building: " + building.getName();
-
         } catch (Exception e) {
-            System.err.println("==== TEST API: ĐÃ CÓ LỖI: " + e.getMessage() + " ====");
             return "LỖI! KHÔNG TÌM THẤY hoặc có lỗi khác: " + e.getMessage();
         }
     }
-
 }

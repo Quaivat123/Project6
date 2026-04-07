@@ -43,7 +43,11 @@ public class UserService implements IUserService {
 
     @Override
     public UserDTO findOneByUserNameAndStatus(String name, int status) {
-        return userConverter.convertToDto(userRepository.findOneByUserNameAndStatus(name, status));
+        UserEntity entity = userRepository.findOneByUserNameAndStatus(name, status);
+        if (entity == null) {
+            return null;
+        }
+        return userConverter.convertToDto(entity);
     }
 
     @Override
@@ -85,7 +89,7 @@ public class UserService implements IUserService {
     @Override
     public Map<Long, String> getStaffs() {
         Map<Long, String> listStaffs = new HashMap<>();
-        List<UserEntity> staffs = userRepository.findByStatusAndRoles_Code(1, "staff");
+        List<UserEntity> staffs = userRepository.findByStatusAndRoles_Code(1, "STAFF");
         for (UserEntity it : staffs) {
             listStaffs.put(it.getId(), it.getUserName());
         }
@@ -125,11 +129,34 @@ public class UserService implements IUserService {
     @Override
     @Transactional
     public UserDTO insert(UserDTO newUser) {
-        RoleEntity role = roleRepository.findOneByCode(newUser.getRoleCode());
+        if (newUser == null || StringUtils.isBlank(newUser.getUserName())) {
+            throw new IllegalArgumentException("Username is required");
+        }
+
+        String normalizedUserName = newUser.getUserName().trim();
+        if (userRepository.findOneByUserName(normalizedUserName) != null) {
+            throw new IllegalArgumentException("Username already exists");
+        }
+
+        String roleCode = StringUtils.isBlank(newUser.getRoleCode()) ? "USER" : newUser.getRoleCode();
+        RoleEntity role = roleRepository.findOneByCode(roleCode);
+        if (role == null) {
+            throw new IllegalArgumentException("Role does not exist");
+        }
+
         UserEntity userEntity = userConverter.convertToEntity(newUser);
+        userEntity.setUserName(normalizedUserName);
+        if (StringUtils.isBlank(userEntity.getFullName())) {
+            userEntity.setFullName(normalizedUserName);
+        }
         userEntity.setRoles(Stream.of(role).collect(Collectors.toList()));
         userEntity.setStatus(1);
-        userEntity.setPassword(passwordEncoder.encode(SystemConstant.PASSWORD_DEFAULT));
+
+        String rawPassword = StringUtils.isBlank(newUser.getPassword())
+                ? SystemConstant.PASSWORD_DEFAULT
+                : newUser.getPassword();
+        userEntity.setPassword(passwordEncoder.encode(rawPassword));
+
         return userConverter.convertToDto(userRepository.save(userEntity));
     }
 
