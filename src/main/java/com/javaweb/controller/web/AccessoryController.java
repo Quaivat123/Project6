@@ -8,6 +8,7 @@ import com.javaweb.service.BuildingService;
 import com.javaweb.service.impl.AccessoryCartService;
 import com.javaweb.service.impl.AccessoryOrderService;
 import com.javaweb.service.impl.AccessoryService;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -122,6 +123,18 @@ public class AccessoryController {
     public ModelAndView successPage(@RequestParam String orderCode) {
         ModelAndView mav = new ModelAndView("web/order-success");
         mav.addObject("orderCode", orderCode);
+        return mav;
+    }
+
+    @GetMapping("/phu-kien/lich-su-mua-hang")
+    public ModelAndView orderHistory(@RequestParam(value = "email", required = false) String email) {
+        ModelAndView mav = new ModelAndView("web/order-history");
+        if (StringUtils.isBlank(email)) {
+            mav.addObject("orders", accessoryOrderService.getAllOrders());
+        } else {
+            mav.addObject("orders", accessoryOrderService.getOrderHistoryByEmail(email.trim()));
+        }
+        mav.addObject("email", email);
         return mav;
     }
 

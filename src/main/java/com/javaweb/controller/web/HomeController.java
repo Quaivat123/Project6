@@ -63,7 +63,8 @@ public class HomeController {
         ModelAndView mav = new ModelAndView("/web/list");
         mav.addObject("modelSearch", buildingSearchRequest);
         mav.addObject("buildingResults",
-                buildingService.findAll(buildingSearchRequest, PageRequest.of(buildingSearchRequest.getPage() - 1, buildingSearchRequest.getMaxPageItems())));
+                buildingService.findAll(buildingSearchRequest,
+                        PageRequest.of(buildingSearchRequest.getPage() - 1, buildingSearchRequest.getMaxPageItems())));
         mav.addObject("resultCount", buildingService.countTotalItems(buildingSearchRequest));
         return mav;
     }
@@ -98,9 +99,9 @@ public class HomeController {
 
     @PostMapping(value = "/register")
     public ModelAndView registerUser(@RequestParam("userName") String userName,
-                                     @RequestParam("fullName") String fullName,
-                                     @RequestParam("password") String password,
-                                     @RequestParam("confirmPassword") String confirmPassword) {
+            @RequestParam("fullName") String fullName,
+            @RequestParam("password") String password,
+            @RequestParam("confirmPassword") String confirmPassword) {
         if (StringUtils.isBlank(userName) || StringUtils.isBlank(fullName) || StringUtils.isBlank(password)) {
             return new ModelAndView("redirect:/register?error=missing");
         }
@@ -115,11 +116,15 @@ public class HomeController {
             newUser.setUserName(userName.trim());
             newUser.setFullName(fullName.trim());
             newUser.setPassword(password);
-            newUser.setRoleCode("USER");
+            newUser.setRoleCode("STAFF");
             userService.insert(newUser);
             return new ModelAndView("redirect:/login?registered");
         } catch (IllegalArgumentException ex) {
             return new ModelAndView("redirect:/register?error=exists");
+        } catch (Exception ex) {
+            // Log the actual error for debugging
+            ex.printStackTrace();
+            return new ModelAndView("redirect:/register?error=system");
         }
     }
 

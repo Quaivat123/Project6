@@ -42,9 +42,9 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-                http.csrf().disable()
+        http.csrf().disable()
                 .authorizeRequests()
-                    .antMatchers(
+                .antMatchers(
                         "/",
                         "/login",
                         "/register",
@@ -67,13 +67,14 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                         "/san-pham/**",
                         "/phu-kien/**",
                         "/tin-tuc",
-                        "/lien-he"
-                    ).permitAll()
-                    //.antMatchers("/admin/building-edit").hasAnyRole("MANAGER")
-                    .antMatchers("/api/**").hasAnyRole("MANAGER","STAFF","ADMIN")
-                    .antMatchers("/admin/**").hasAnyRole("MANAGER","STAFF","ADMIN")
+                        "/lien-he")
+                .permitAll()
+                // .antMatchers("/admin/building-edit").hasAnyRole("MANAGER")
+                .antMatchers("/api/**").hasAnyRole("MANAGER", "STAFF", "ADMIN")
+                .antMatchers("/admin/**").hasAnyRole("MANAGER", "STAFF", "ADMIN")
                 .and()
-                .formLogin().loginPage("/login").usernameParameter("j_username").passwordParameter("j_password").permitAll()
+                .formLogin().loginPage("/login").usernameParameter("j_username").passwordParameter("j_password")
+                .permitAll()
                 .loginProcessingUrl("/j_spring_security_check")
                 .successHandler(myAuthenticationSuccessHandler())
                 .failureUrl("/login?incorrectAccount").and()
@@ -83,7 +84,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     }
 
     @Bean
-    public AuthenticationSuccessHandler myAuthenticationSuccessHandler(){
+    public AuthenticationSuccessHandler myAuthenticationSuccessHandler() {
         return new CustomSuccessHandler();
     }
 }

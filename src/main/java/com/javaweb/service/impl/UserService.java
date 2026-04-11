@@ -138,7 +138,7 @@ public class UserService implements IUserService {
             throw new IllegalArgumentException("Username already exists");
         }
 
-        String roleCode = StringUtils.isBlank(newUser.getRoleCode()) ? "USER" : newUser.getRoleCode();
+        String roleCode = StringUtils.isBlank(newUser.getRoleCode()) ? "STAFF" : newUser.getRoleCode();
         RoleEntity role = roleRepository.findOneByCode(roleCode);
         if (role == null) {
             throw new IllegalArgumentException("Role does not exist");

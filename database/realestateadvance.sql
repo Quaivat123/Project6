@@ -50,10 +50,11 @@ CREATE TABLE user (
 );
 
 INSERT INTO user VALUES
-(1,'nguyenvana','123456','nguyen van a',NULL,NULL,1,NULL,NULL,NULL,NULL),
-(2,'nguyenvanb','123456','nguyen van b',NULL,NULL,1,NULL,NULL,NULL,NULL),
-(3,'nguyenvanc','123456','nguyen van c',NULL,NULL,1,NULL,NULL,NULL,NULL),
-(4,'nguyenvand','123456','nguyen van d',NULL,NULL,1,NULL,NULL,NULL,NULL);
+(1,'nguyenvana','$2a$10$/RUbuT9KIqk6f8enaTQiLOXzhnUkiwEJRdtzdrMXXwU7dgnLKTCYG','nguyen van a',NULL,NULL,1,NULL,NULL,NULL,NULL),
+(2,'nguyenvanb','$2a$10$/RUbuT9KIqk6f8enaTQiLOXzhnUkiwEJRdtzdrMXXwU7dgnLKTCYG','nguyen van b',NULL,NULL,1,NULL,NULL,NULL,NULL),
+(3,'nguyenvanc','$2a$10$/RUbuT9KIqk6f8enaTQiLOXzhnUkiwEJRdtzdrMXXwU7dgnLKTCYG','nguyen van c',NULL,NULL,1,NULL,NULL,NULL,NULL),
+(4,'nguyenvand','$2a$10$/RUbuT9KIqk6f8enaTQiLOXzhnUkiwEJRdtzdrMXXwU7dgnLKTCYG','nguyen van d',NULL,NULL,1,NULL,NULL,NULL,NULL),
+(5,'admin','$2a$10$/RUbuT9KIqk6f8enaTQiLOXzhnUkiwEJRdtzdrMXXwU7dgnLKTCYG','Administrator',NULL,NULL,1,NULL,NULL,NULL,NULL);
 
 CREATE TABLE customer (
   id BIGINT AUTO_INCREMENT,
@@ -203,7 +204,8 @@ INSERT INTO user_role VALUES
 (1,1,1,NULL,NULL,NULL,NULL),
 (2,2,2,NULL,NULL,NULL,NULL),
 (3,2,3,NULL,NULL,NULL,NULL),
-(4,2,4,NULL,NULL,NULL,NULL);
+(4,2,4,NULL,NULL,NULL,NULL),
+(5,1,5,NULL,NULL,NULL,NULL);
 
 USE `estateadvance`;
 

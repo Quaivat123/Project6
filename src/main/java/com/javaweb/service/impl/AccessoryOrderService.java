@@ -94,6 +94,20 @@ public class AccessoryOrderService {
         return order.getOrderCode();
     }
 
+    @Transactional(readOnly = true)
+    public List<AccessoryOrderEntity> getAllOrders() {
+        List<AccessoryOrderEntity> orders = accessoryOrderRepository.findAllByOrderByCreatedDateDesc();
+        orders.forEach(order -> order.getItems().size());
+        return orders;
+    }
+
+    @Transactional(readOnly = true)
+    public List<AccessoryOrderEntity> getOrderHistoryByEmail(String customerEmail) {
+        List<AccessoryOrderEntity> orders = accessoryOrderRepository.findByCustomerEmailIgnoreCaseOrderByCreatedDateDesc(customerEmail);
+        orders.forEach(order -> order.getItems().size());
+        return orders;
+    }
+
     private String generateOrderCode() {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
         int suffix = 100 + new Random().nextInt(900);

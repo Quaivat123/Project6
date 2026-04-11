@@ -20,6 +20,7 @@
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/gioi-thieu'/>">Giới thiệu</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/san-pham'/>">Bất động sản</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/phu-kien'/>">Phụ kiện</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/phu-kien/lich-su-mua-hang'/>">Lịch sử</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/tin-tuc'/>">Tin tức</a></li>
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/lien-he'/>">Liên hệ</a></li>
                 </ul>
@@ -33,7 +34,15 @@
                         <a class="btn btn-success btn-sm" href="<c:url value='/lien-he'/>">Nhận tư vấn</a>
                     </security:authorize>
                     <security:authorize access="isAuthenticated()">
-                        <span class="welcome-text mr-3">Xin chào, <strong><%=SecurityUtils.getPrincipal().getUsername()%></strong></span>
+                        <span class="welcome-text mr-3">Xin chào, <strong>
+                        <%
+                            try {
+                                out.print(com.javaweb.security.utils.SecurityUtils.getPrincipal().getUsername());
+                            } catch (Exception e) {
+                                out.print("Error: " + e.getMessage());
+                            }
+                        %>
+                        </strong></span>
                         <a class="btn btn-success btn-sm" href="<c:url value='/logout'/>">Thoát</a>
                     </security:authorize>
                 </div>

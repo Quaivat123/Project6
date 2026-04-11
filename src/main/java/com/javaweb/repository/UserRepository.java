@@ -7,10 +7,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
 import java.util.List;
 
 public interface UserRepository extends JpaRepository<UserEntity, Long> , UserRepositoryCustom {
-    UserEntity findOneByUserNameAndStatus(String name, int status);
+    @Query("SELECT u FROM UserEntity u JOIN FETCH u.roles WHERE u.userName = :userName AND u.status = :status")
+    UserEntity findOneByUserNameAndStatus(@Param("userName") String userName, @Param("status") int status);
     Page<UserEntity> findByUserNameContainingIgnoreCaseOrFullNameContainingIgnoreCaseAndStatusNot(String userName, String fullName, int status,
                                                                                                   Pageable pageable);
     List<UserEntity> findByStatusAndRoles_Code(Integer status, String roleCode);
