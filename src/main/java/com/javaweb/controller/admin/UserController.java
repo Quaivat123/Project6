@@ -36,7 +36,7 @@ public class UserController {
 		DisplayTagUtils.of(request, model);
 		List<UserDTO> news = userService.getUsers(model.getSearchValue(), PageRequest.of(model.getPage() - 1, model.getMaxPageItems()));
 		model.setListResult(news);
-		model.setTotalItems(userService.countTotalItems());
+		model.setTotalItems(userService.getTotalItems(model.getSearchValue()));
 		mav.addObject(SystemConstant.MODEL, model);
 		initMessageResponse(mav, request);
 		return mav;
@@ -55,6 +55,9 @@ public class UserController {
 	public ModelAndView updateProfile(@PathVariable("username") String username, HttpServletRequest request) {
 		ModelAndView mav = new ModelAndView("admin/user/profile");
 		UserDTO model = userService.findOneByUserName(username);
+		if (model == null) {
+			return new ModelAndView("redirect:/access-denied");
+		}
 		initMessageResponse(mav, request);
 		model.setRoleDTOs(roleService.getRoles());
 		mav.addObject(SystemConstant.MODEL, model);

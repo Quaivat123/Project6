@@ -25,6 +25,9 @@
         <c:if test="${param.error == 'exists'}">
             <div class="alert alert-danger">Tên đăng nhập đã tồn tại, vui lòng chọn tên khác.</div>
         </c:if>
+        <c:if test="${param.error == 'system'}">
+            <div class="alert alert-danger">Có lỗi hệ thống, vui lòng thử lại sau.</div>
+        </c:if>
 
         <form action="<c:url value='/register'/>" method="post" class="login-form">
             <div class="form-group mb-3">

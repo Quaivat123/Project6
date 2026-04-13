@@ -1,7 +1,7 @@
 use springbootweb;
 
 insert into role(code,name) values('ADMIN','Quản trị hệ thống');
-insert into role(code,name) values('USER','người dùng');
+insert into role(code,name) values('USER','Khách hàng');
 
 insert into user(username,password,fullname,status)
 values('admin','$2a$10$/RUbuT9KIqk6f8enaTQiLOXzhnUkiwEJRdtzdrMXXwU7dgnLKTCYG','admin',1);

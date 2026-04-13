@@ -6,9 +6,11 @@ import com.javaweb.entity.AccessoryOrderItemEntity;
 import com.javaweb.entity.BuildingEntity;
 import com.javaweb.model.dto.AccessoryCartItemDTO;
 import com.javaweb.model.dto.AccessoryCheckoutDTO;
+import com.javaweb.model.dto.CustomerDTO;
 import com.javaweb.repository.AccessoryOrderRepository;
 import com.javaweb.repository.AccessoryRepository;
 import com.javaweb.repository.BuildingRepository;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
+import java.util.stream.Collectors;
 
 @Service
 public class AccessoryOrderService {
@@ -36,10 +39,13 @@ public class AccessoryOrderService {
     @Autowired
     private AccessoryCartService accessoryCartService;
 
+    @Autowired
+    private CustomerService customerService;
+
     @Transactional
     public String placeOrder(AccessoryCheckoutDTO checkoutDTO, List<AccessoryCartItemDTO> cartItems) {
         if (cartItems == null || cartItems.isEmpty()) {
-            throw new IllegalArgumentException("Giỏ hàng hiện đang trống.");
+            throw new IllegalArgumentException("Gio hang hien dang trong.");
         }
 
         AccessoryOrderEntity order = new AccessoryOrderEntity();
@@ -68,7 +74,7 @@ public class AccessoryOrderService {
         List<AccessoryOrderItemEntity> items = new ArrayList<>();
         for (AccessoryCartItemDTO cartItem : cartItems) {
             AccessoryEntity accessory = accessoryRepository.findById(cartItem.getAccessoryId())
-                    .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy phụ kiện: " + cartItem.getAccessoryId()));
+                    .orElseThrow(() -> new IllegalArgumentException("Khong tim thay phu kien: " + cartItem.getAccessoryId()));
 
             AccessoryOrderItemEntity item = new AccessoryOrderItemEntity();
             item.setOrder(order);
@@ -89,14 +95,73 @@ public class AccessoryOrderService {
                 accessoryRepository.save(accessory);
             }
         }
+
         order.setItems(items);
         accessoryOrderRepository.save(order);
+        customerService.upsertLead(buildCustomerLead(checkoutDTO, cartItems, order.getBuilding()));
         return order.getOrderCode();
+    }
+
+    @Transactional(readOnly = true)
+    public List<AccessoryOrderEntity> getAllOrders() {
+        List<AccessoryOrderEntity> orders = accessoryOrderRepository.findAllByOrderByCreatedDateDesc();
+        orders.forEach(order -> order.getItems().size());
+        return orders;
+    }
+
+    @Transactional(readOnly = true)
+    public List<AccessoryOrderEntity> getOrderHistoryByEmail(String customerEmail) {
+        List<AccessoryOrderEntity> orders = accessoryOrderRepository.findByCustomerEmailIgnoreCaseOrderByCreatedDateDesc(customerEmail);
+        orders.forEach(order -> order.getItems().size());
+        return orders;
     }
 
     private String generateOrderCode() {
         String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
         int suffix = 100 + new Random().nextInt(900);
         return "PK-" + timestamp + "-" + suffix;
+    }
+
+    private CustomerDTO buildCustomerLead(AccessoryCheckoutDTO checkoutDTO,
+                                          List<AccessoryCartItemDTO> cartItems,
+                                          BuildingEntity building) {
+        CustomerDTO customerDTO = new CustomerDTO();
+        customerDTO.setName(checkoutDTO.getCustomerName());
+        customerDTO.setCustomerPhone(checkoutDTO.getCustomerPhone());
+        customerDTO.setEmail(checkoutDTO.getCustomerEmail());
+        customerDTO.setStatus(customerService.getOrderStatusValue());
+        customerDTO.setDemand(buildOrderDemand(checkoutDTO, cartItems, building));
+        return customerDTO;
+    }
+
+    private String buildOrderDemand(AccessoryCheckoutDTO checkoutDTO,
+                                    List<AccessoryCartItemDTO> cartItems,
+                                    BuildingEntity building) {
+        String itemSummary = cartItems.stream()
+                .map(item -> item.getName() + " x" + item.getQuantity())
+                .collect(Collectors.joining(", "));
+
+        StringBuilder demand = new StringBuilder("Dat phu kien: ").append(itemSummary);
+
+        if (building != null && StringUtils.isNotBlank(building.getName())) {
+            demand.append(". Toa nha lien quan: ").append(building.getName());
+        } else {
+            String buildingName = cartItems.stream()
+                    .map(AccessoryCartItemDTO::getBuildingName)
+                    .filter(StringUtils::isNotBlank)
+                    .findFirst()
+                    .orElse(null);
+            if (StringUtils.isNotBlank(buildingName)) {
+                demand.append(". Toa nha lien quan: ").append(buildingName);
+            }
+        }
+
+        if (StringUtils.isNotBlank(checkoutDTO.getDeliveryAddress())) {
+            demand.append(". Dia chi giao/lap dat: ").append(checkoutDTO.getDeliveryAddress().trim());
+        }
+        if (StringUtils.isNotBlank(checkoutDTO.getNote())) {
+            demand.append(". Ghi chu: ").append(checkoutDTO.getNote().trim());
+        }
+        return demand.toString();
     }
 }

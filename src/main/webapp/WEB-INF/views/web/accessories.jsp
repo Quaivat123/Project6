@@ -85,7 +85,24 @@
                             <c:forEach var="item" items="${accessories}">
                                 <div class="col-md-6 col-xl-4 mb-4">
                                     <div class="accessory-card h-100">
-                                        <div class="accessory-thumb accessory-thumb-${item.id % 4}">
+                                        <c:set var="itemImageUrl" value=""/>
+                                        <c:if test="${not empty item.image}">
+                                            <c:choose>
+                                                <c:when test="${fn:startsWith(item.image, 'http://') || fn:startsWith(item.image, 'https://')}">
+                                                    <c:set var="itemImageUrl" value="${item.image}"/>
+                                                </c:when>
+                                                <c:when test="${fn:startsWith(item.image, '/')}">
+                                                    <c:set var="itemImageUrl" value="${pageContext.request.contextPath}${item.image}"/>
+                                                </c:when>
+                                                <c:otherwise>
+                                                    <c:set var="itemImageUrl" value="${pageContext.request.contextPath}/images/accessories/${item.image}"/>
+                                                </c:otherwise>
+                                            </c:choose>
+                                        </c:if>
+                                        <c:if test="${empty itemImageUrl and item.productCode == 'PK-008'}">
+                                            <c:set var="itemImageUrl" value="${pageContext.request.contextPath}/images/accessories/pk-008.png"/>
+                                        </c:if>
+                                        <div class="accessory-thumb accessory-thumb-${item.id % 4}" <c:if test="${not empty itemImageUrl}">style="background-image: linear-gradient(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.12)), url('${itemImageUrl}'); background-size: cover; background-position: center;"</c:if>>
                                             <span class="accessory-tag">${item.category}</span>
                                             <c:if test="${item.featured}">
                                                 <span class="featured-badge">Hot</span>
@@ -115,14 +132,21 @@
                                             </div>
                                             <div class="mt-3 d-flex flex-wrap">
                                                 <a class="btn btn-outline-success btn-sm mr-2 mb-2" href="<c:url value='/phu-kien'/>/${item.id}">Xem sản phẩm</a>
-                                                <form action="<c:url value='/phu-kien/gio-hang/them'/>" method="post" class="mb-2">
-                                                    <input type="hidden" name="accessoryId" value="${item.id}"/>
-                                                    <input type="hidden" name="quantity" value="1"/>
-                                                    <input type="hidden" name="redirectUrl" value="/phu-kien"/>
-                                                    <button type="submit" class="btn btn-success btn-sm" <c:if test="${item.stock == 0}">disabled</c:if>>
-                                                        <i class="fa fa-shopping-cart mr-1"></i>Thêm giỏ hàng
-                                                    </button>
-                                                </form>
+                                                <security:authorize access="isAuthenticated()">
+                                                    <form action="<c:url value='/phu-kien/gio-hang/them'/>" method="post" class="mb-2">
+                                                        <input type="hidden" name="accessoryId" value="${item.id}"/>
+                                                        <input type="hidden" name="quantity" value="1"/>
+                                                        <input type="hidden" name="redirectUrl" value="/phu-kien"/>
+                                                        <button type="submit" class="btn btn-success btn-sm" <c:if test="${item.stock == 0}">disabled</c:if>>
+                                                            <i class="fa fa-shopping-cart mr-1"></i>Thêm giỏ hàng
+                                                        </button>
+                                                    </form>
+                                                </security:authorize>
+                                                <security:authorize access="isAnonymous()">
+                                                    <a class="btn btn-success btn-sm mb-2" href="<c:url value='/login?requiredPurchase'/>">
+                                                        <i class="fa fa-sign-in mr-1"></i>Đăng nhập để mua
+                                                    </a>
+                                                </security:authorize>
                                             </div>
                                         </div>
                                     </div>

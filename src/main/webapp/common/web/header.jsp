@@ -24,17 +24,44 @@
                     <li class="nav-item"><a class="nav-link" href="<c:url value='/lien-he'/>">Liên hệ</a></li>
                 </ul>
                 <div class="header-actions d-flex align-items-center">
-                    <a class="cart-pill mr-2" href="<c:url value='/phu-kien/gio-hang'/>">
-                        <i class="fa fa-shopping-cart mr-1"></i> Giỏ hàng
-                        <span class="cart-count">${cartCount}</span>
-                    </a>
                     <security:authorize access="isAnonymous()">
-                        <a class="btn btn-outline-success btn-sm mr-2" href="<c:url value='/login'/>">Đăng nhập</a>
-                        <a class="btn btn-success btn-sm" href="<c:url value='/lien-he'/>">Nhận tư vấn</a>
+                        <a class="btn btn-outline-success btn-sm auth-btn auth-btn-login mr-2" href="<c:url value='/login'/>">Đăng nhập</a>
+                        <a class="btn btn-success btn-sm auth-btn auth-btn-register" href="<c:url value='/register'/>">Đăng ký</a>
                     </security:authorize>
                     <security:authorize access="isAuthenticated()">
-                        <span class="welcome-text mr-3">Xin chào, <strong><%=SecurityUtils.getPrincipal().getUsername()%></strong></span>
-                        <a class="btn btn-success btn-sm" href="<c:url value='/logout'/>">Thoát</a>
+                        <div class="dropdown user-menu-dropdown">
+                            <button class="btn user-menu-toggle dropdown-toggle" type="button" id="userMenuDropdown"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Xin chào,
+                                <strong>
+                                <%
+                                    try {
+                                        out.print(com.javaweb.security.utils.SecurityUtils.getPrincipal().getUsername());
+                                    } catch (Exception e) {
+                                        out.print("Error");
+                                    }
+                                %>
+                                </strong>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right user-menu-panel" aria-labelledby="userMenuDropdown">
+                                <a class="dropdown-item d-flex justify-content-between align-items-center" href="<c:url value='/phu-kien/gio-hang'/>">
+                                    <span><i class="fa fa-shopping-cart mr-2"></i>Giỏ hàng</span>
+                                    <span class="cart-count">${cartCount}</span>
+                                </a>
+                                <a class="dropdown-item" href="<c:url value='/phu-kien/lich-su-mua-hang'/>">
+                                    <i class="fa fa-history mr-2"></i>Lịch sử mua
+                                </a>
+                                <security:authorize access="hasAnyRole('STAFF','MANAGER','ADMIN')">
+                                    <a class="dropdown-item" href="<c:url value='/admin/home'/>">
+                                        <i class="fa fa-home mr-2"></i>Khu quản trị
+                                    </a>
+                                </security:authorize>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="<c:url value='/logout'/>">
+                                    <i class="fa fa-power-off mr-2"></i>Thoát
+                                </a>
+                            </div>
+                        </div>
                     </security:authorize>
                 </div>
             </div>

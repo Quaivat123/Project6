@@ -15,8 +15,9 @@ public class BuildingSearchResponse extends AbstractDTO {
 	private String rentArea;
     private String emptyArea;
     private Long rentPrice;
-    private String serviceFee;
+	private String serviceFee;
     private Double brokerageFee;
+    private String avatar;
 
 	public Long getId() {
 		return id;
@@ -105,4 +106,12 @@ public class BuildingSearchResponse extends AbstractDTO {
 	public void setManagerPhone(String managerPhone) {
 		this.managerPhone = managerPhone;
 	}
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+    }
 }

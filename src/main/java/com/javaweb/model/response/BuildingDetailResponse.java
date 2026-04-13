@@ -29,6 +29,7 @@ public class BuildingDetailResponse {
     private String payment;
     private String rentTime;
     private String decorationTime;
+    private String avatar;
     private List<String> assignedStaffNames = new ArrayList<>();
 
     public Long getId() {
@@ -229,6 +230,14 @@ public class BuildingDetailResponse {
 
     public void setDecorationTime(String decorationTime) {
         this.decorationTime = decorationTime;
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 
     public List<String> getAssignedStaffNames() {

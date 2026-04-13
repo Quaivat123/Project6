@@ -82,11 +82,17 @@ public class BuildingEntity extends BaseEntity  {
     @Column(name = "type")
     private String type;
 
+    @Column(name = "note")
+    private String note;
+
     @Column(name = "managername")
     private String managerName;
 
     @Column(name = "managerphone")
     private String managerPhone;
+
+    @Column(name = "avatar")
+    private String avatar;
 
     @OneToMany(mappedBy = "building", fetch = FetchType.LAZY)
     private List<RentAreaEntity> rentAreaEntites = new ArrayList<>();
@@ -219,12 +225,28 @@ public class BuildingEntity extends BaseEntity  {
         this.managerPhone = managerPhone;
     }
 
+    public String getNote() {
+        return note;
+    }
+
+    public void setNote(String note) {
+        this.note = note;
+    }
+
     public List<UserEntity> getUserEntities() {
         return userEntities;
     }
 
     public void setUserEntities(List<UserEntity> userEntities) {
         this.userEntities = userEntities;
+    }
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
 
 

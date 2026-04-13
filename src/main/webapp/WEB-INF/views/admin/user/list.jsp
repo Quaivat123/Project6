@@ -16,6 +16,7 @@
 
 <body>
 <div class="main-content">
+    <security:authentication property="principal.username" var="currentUsername"/>
     <form:form modelAttribute="model" action="${formUrl}" id="listForm" method="GET">
         <div class="main-content-inner">
             <div class="breadcrumbs" id="breadcrumbs">
@@ -137,22 +138,28 @@
 												        </fieldset>" class="center select-cell"
                                                         headerClass="center select-cell">
                                             <fieldset>
-                                                <input type="checkbox" name="checkList" value="${tableList.id}"
-                                                       id="checkbox_${tableList.id}" class="check-box-element"/>
+                                                <c:choose>
+                                                    <c:when test="${tableList.userName eq currentUsername}">
+                                                        <input type="checkbox" name="checkList" value="${tableList.id}"
+                                                               id="checkbox_${tableList.id}" class="check-box-element" disabled="disabled"/>
+                                                    </c:when>
+                                                    <c:otherwise>
+                                                        <input type="checkbox" name="checkList" value="${tableList.id}"
+                                                               id="checkbox_${tableList.id}" class="check-box-element"/>
+                                                    </c:otherwise>
+                                                </c:choose>
                                             </fieldset>
                                         </display:column>
                                         <display:column headerClass="text-left" property="userName" title="Tên"/>
                                         <display:column headerClass="text-left" property="fullName" title="full name"/>
                                         <display:column headerClass="col-actions" title="Thao tác">
-                                            <c:if test="${tableList.roleCode != 'MANAGER'}">
-                                                <a class="btn btn-sm btn-primary btn-edit" data-toggle="tooltip"
-                                                   title="Cập nhật người dùng"
-                                                   href='<c:url value="/admin/user-edit-${tableList.id}"/>'>
-                                                    <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                                                </a>
-                                            </c:if>
-                                            <c:if test="${tableList.roleCode == 'MANAGER'}">
-                                                <p>Không đươc thao tác</p>
+                                            <a class="btn btn-sm btn-primary btn-edit" data-toggle="tooltip"
+                                               title="Cập nhật người dùng"
+                                               href='<c:url value="/admin/user-edit-${tableList.id}"/>'>
+                                                <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                            </a>
+                                            <c:if test="${tableList.userName eq currentUsername}">
+                                                <span class="label label-info" style="margin-left: 6px;">Tài khoản hiện tại</span>
                                             </c:if>
                                         </display:column>
                                     </display:table>

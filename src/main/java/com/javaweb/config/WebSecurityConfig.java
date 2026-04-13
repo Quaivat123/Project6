@@ -12,6 +12,7 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.http.HttpMethod;
 
 @Configuration
 @EnableWebSecurity
@@ -42,9 +43,10 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {
-                http.csrf().disable()
+        http.csrf().disable()
                 .authorizeRequests()
-                    .antMatchers(
+            .antMatchers("/phu-kien/gio-hang/**", "/phu-kien/dat-hang/**", "/phu-kien/lich-su-mua-hang").authenticated()
+                .antMatchers(
                         "/",
                         "/login",
                         "/register",
@@ -52,6 +54,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                         "/css/**",
                         "/js/**",
                         "/img/**",
+                        "/images/**",
                         "/web/**",
                         "/login/**",
                         "/register/**",
@@ -65,25 +68,36 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                         "/trang-chu",
                         "/gioi-thieu",
                         "/san-pham/**",
-                        "/phu-kien/**",
+                        "/phu-kien",
+                        "/phu-kien/*",
                         "/tin-tuc",
-                        "/lien-he"
-                    ).permitAll()
-                    //.antMatchers("/admin/building-edit").hasAnyRole("MANAGER")
-                    .antMatchers("/api/**").hasAnyRole("MANAGER","STAFF","ADMIN")
-                    .antMatchers("/admin/**").hasAnyRole("MANAGER","STAFF","ADMIN")
+                        "/lien-he")
+                .permitAll()
+                // .antMatchers("/admin/building-edit").hasAnyRole("MANAGER")
+                .antMatchers("/admin/user-list", "/admin/user-edit", "/admin/user-edit-*").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers(HttpMethod.POST, "/api/user").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/user/*").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/user/password/*/reset").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/api/user").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers("/admin/customer-edit", "/admin/customer-edit-*").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers(HttpMethod.POST, "/api/customer").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/customer/*").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/api/customer").hasAnyRole("MANAGER", "ADMIN")
+                .antMatchers("/api/**").hasAnyRole("MANAGER", "STAFF", "ADMIN")
+                .antMatchers("/admin/**").hasAnyRole("MANAGER", "STAFF", "ADMIN")
                 .and()
-                .formLogin().loginPage("/login").usernameParameter("j_username").passwordParameter("j_password").permitAll()
+                .formLogin().loginPage("/login").usernameParameter("j_username").passwordParameter("j_password")
+                .permitAll()
                 .loginProcessingUrl("/j_spring_security_check")
                 .successHandler(myAuthenticationSuccessHandler())
                 .failureUrl("/login?incorrectAccount").and()
                 .logout().logoutUrl("/logout").deleteCookies("JSESSIONID")
-                .and().exceptionHandling().accessDeniedPage("/access-denied").and()
+                .and().exceptionHandling().accessDeniedPage("/admin/access-denied").and()
                 .sessionManagement().maximumSessions(1).expiredUrl("/login?sessionTimeout");
     }
 
     @Bean
-    public AuthenticationSuccessHandler myAuthenticationSuccessHandler(){
+    public AuthenticationSuccessHandler myAuthenticationSuccessHandler() {
         return new CustomSuccessHandler();
     }
 }

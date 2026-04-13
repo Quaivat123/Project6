@@ -52,13 +52,15 @@
             </a>
             <b class="arrow"></b>
             <ul class="submenu">
-                <li>
-                    <a href="/admin/user-list">
-                        <i class="menu-icon fa fa-caret-right"></i>
-                        Danh sách tài khoản
-                    </a>
-                    <b class="arrow"></b>
-                </li>
+                <security:authorize access="hasAnyRole('MANAGER','ADMIN')">
+                    <li>
+                        <a href="/admin/user-list">
+                            <i class="menu-icon fa fa-caret-right"></i>
+                            Danh sách tài khoản
+                        </a>
+                        <b class="arrow"></b>
+                    </li>
+                </security:authorize>
                 <li>
                     <a href="/admin/staff-overview">
                         <i class="menu-icon fa fa-caret-right"></i>

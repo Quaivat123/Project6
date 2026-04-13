@@ -86,7 +86,21 @@
             <c:forEach var="item" items="${featuredBuildings}">
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="property-card h-100">
-                        <div class="property-thumb property-thumb-${item.id % 3}">
+                        <c:set var="buildingImageUrl" value=""/>
+                        <c:if test="${not empty item.avatar}">
+                            <c:choose>
+                                <c:when test="${fn:startsWith(item.avatar, 'http://') || fn:startsWith(item.avatar, 'https://')}">
+                                    <c:set var="buildingImageUrl" value="${item.avatar}"/>
+                                </c:when>
+                                <c:when test="${fn:startsWith(item.avatar, '/')}">
+                                    <c:set var="buildingImageUrl" value="${pageContext.request.contextPath}${item.avatar}"/>
+                                </c:when>
+                                <c:otherwise>
+                                    <c:set var="buildingImageUrl" value="${pageContext.request.contextPath}/images/buildings/${item.avatar}"/>
+                                </c:otherwise>
+                            </c:choose>
+                        </c:if>
+                        <div class="property-thumb property-thumb-${item.id % 3}" <c:if test="${not empty buildingImageUrl}">style="background-image: linear-gradient(rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0.14)), url('${buildingImageUrl}'); background-size: cover; background-position: center;"</c:if>>
                             <span class="property-badge">Nổi bật</span>
                         </div>
                         <div class="property-body">
@@ -123,7 +137,24 @@
             <c:forEach var="item" items="${featuredAccessories}">
                 <div class="col-md-6 col-lg-3 mb-4">
                     <div class="accessory-card h-100">
-                        <div class="accessory-thumb accessory-thumb-${item.id % 4}">
+                        <c:set var="itemImageUrl" value=""/>
+                        <c:if test="${not empty item.image}">
+                            <c:choose>
+                                <c:when test="${fn:startsWith(item.image, 'http://') || fn:startsWith(item.image, 'https://')}">
+                                    <c:set var="itemImageUrl" value="${item.image}"/>
+                                </c:when>
+                                <c:when test="${fn:startsWith(item.image, '/')}">
+                                    <c:set var="itemImageUrl" value="${pageContext.request.contextPath}${item.image}"/>
+                                </c:when>
+                                <c:otherwise>
+                                    <c:set var="itemImageUrl" value="${pageContext.request.contextPath}/images/accessories/${item.image}"/>
+                                </c:otherwise>
+                            </c:choose>
+                        </c:if>
+                        <c:if test="${empty itemImageUrl and item.productCode == 'PK-008'}">
+                            <c:set var="itemImageUrl" value="${pageContext.request.contextPath}/images/accessories/pk-008.png"/>
+                        </c:if>
+                        <div class="accessory-thumb accessory-thumb-${item.id % 4}" <c:if test="${not empty itemImageUrl}">style="background-image: linear-gradient(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.12)), url('${itemImageUrl}'); background-size: cover; background-position: center;"</c:if>>
                             <span class="accessory-tag">${item.category}</span>
                         </div>
                         <div class="accessory-body">

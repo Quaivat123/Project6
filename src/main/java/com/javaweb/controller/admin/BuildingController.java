@@ -19,9 +19,9 @@ import org.springframework.web.servlet.ModelAndView;
 
 import javax.servlet.http.HttpServletRequest;
 
-import org.springframework.data.domain.Pageable;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Pattern;
 
 @Controller(value = "buildingControllerOfAdmin")
 public class BuildingController {
@@ -34,6 +34,7 @@ public class BuildingController {
 
     @RequestMapping(value = "/admin/building-list", method = RequestMethod.GET)
     public ModelAndView buildingList(@ModelAttribute BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
+        buildingSearchRequest.setPage(resolveCurrentPage(request, buildingSearchRequest.getPage()));
         ModelAndView mav = new ModelAndView("/admin/building/list");
         mav.addObject("modelSearch", buildingSearchRequest);
         // xu ly DB
@@ -42,6 +43,8 @@ public class BuildingController {
         int totalItems = buildingService.countTotalItems(buildingSearchRequest);
         buildingSearchResponse.setListResult(responseList);
         buildingSearchResponse.setTotalItems(totalItems);
+        buildingSearchResponse.setPage(buildingSearchRequest.getPage());
+        buildingSearchResponse.setMaxPageItems(buildingSearchRequest.getMaxPageItems());
         mav.addObject("buildingList", buildingSearchResponse);
         mav.addObject("listStaffs", userService.getStaffs());
         mav.addObject("districts", District.type());
@@ -61,14 +64,36 @@ public class BuildingController {
     @RequestMapping(value = "/admin/building-edit-{id}", method = RequestMethod.GET)
     public ModelAndView buildingEdit(@PathVariable("id") Long id, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("/admin/building/edit");
-        // Xuong DB di tim building theo id
-        BuildingDTO buildingDTO = new BuildingDTO();
-        buildingDTO.setId(id);
-        buildingDTO.setName("ACM Building");
-        mav.addObject("buildingEdit", buildingDTO);
+        mav.addObject("buildingEdit", buildingService.findById(id));
         mav.addObject("districts", District.type());
         mav.addObject("typeCodes", TypeCode.type());
 
         return mav;
+    }
+
+    private int resolveCurrentPage(HttpServletRequest request, int fallbackPage) {
+        String explicitPage = request.getParameter("page");
+        if (explicitPage != null && !explicitPage.trim().isEmpty()) {
+            try {
+                return Math.max(Integer.parseInt(explicitPage.trim()), 1);
+            } catch (NumberFormatException ignored) {
+            }
+        }
+
+        Pattern displayTagPagePattern = Pattern.compile("^d-\\d+-p$");
+        for (Map.Entry<String, String[]> entry : request.getParameterMap().entrySet()) {
+            if (!displayTagPagePattern.matcher(entry.getKey()).matches()) {
+                continue;
+            }
+            String[] values = entry.getValue();
+            if (values == null || values.length == 0 || values[0] == null || values[0].trim().isEmpty()) {
+                continue;
+            }
+            try {
+                return Math.max(Integer.parseInt(values[0].trim()), 1);
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return Math.max(fallbackPage, 1);
     }
 }

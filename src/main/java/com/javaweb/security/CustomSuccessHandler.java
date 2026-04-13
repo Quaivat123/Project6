@@ -32,16 +32,10 @@ public class CustomSuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
     public String determineTargetUrl(Authentication authentication) {
         String url = "";
         List<String> roles = SecurityUtils.getAuthorities();
-//        if (isUser(roles)) {
-//            url = SystemConstant.HOME;
-//        } else if (isAdmin(roles)) {
-//            url = SystemConstant.ADMIN_HOME;
-//        }
-//        return url;
-        if (isUser(roles)) {
-            url = SystemConstant.HOME;
-        } else if (isAdmin(roles)) {
+        if (isInternalUser(roles)) {
             url = SystemConstant.ADMIN_HOME;
+        } else if (isUser(roles)) {
+            url = SystemConstant.HOME;
         }
         return url;
     }
@@ -54,17 +48,13 @@ public class CustomSuccessHandler extends SimpleUrlAuthenticationSuccessHandler 
         return redirectStrategy;
     }
 
-    private boolean isAdmin(List<String> roles) {
-        if (roles.contains(SystemConstant.ADMIN_ROLE) || roles.contains(SystemConstant.MANAGER_ROLE)) {
-            return true;
-        }
-        return false;
+    private boolean isInternalUser(List<String> roles) {
+        return roles.contains(SystemConstant.ADMIN_ROLE)
+                || roles.contains(SystemConstant.MANAGER_ROLE)
+                || roles.contains(SystemConstant.STAFF_ROLE);
     }
 
     private boolean isUser(List<String> roles) {
-        if (roles.contains(SystemConstant.USER_ROLE)) {
-            return true;
-        }
-        return false;
+        return roles.contains(SystemConstant.USER_ROLE);
     }
 }

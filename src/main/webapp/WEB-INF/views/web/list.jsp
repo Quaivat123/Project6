@@ -64,7 +64,21 @@
                     <c:forEach var="item" items="${buildingResults}">
                         <div class="col-md-6 col-xl-4 mb-4">
                             <div class="property-card h-100">
-                                <div class="property-thumb property-thumb-${item.id % 3}">
+                                <c:set var="buildingImageUrl" value=""/>
+                                <c:if test="${not empty item.avatar}">
+                                    <c:choose>
+                                        <c:when test="${fn:startsWith(item.avatar, 'http://') || fn:startsWith(item.avatar, 'https://')}">
+                                            <c:set var="buildingImageUrl" value="${item.avatar}"/>
+                                        </c:when>
+                                        <c:when test="${fn:startsWith(item.avatar, '/')}">
+                                            <c:set var="buildingImageUrl" value="${pageContext.request.contextPath}${item.avatar}"/>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <c:set var="buildingImageUrl" value="${pageContext.request.contextPath}/images/buildings/${item.avatar}"/>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </c:if>
+                                <div class="property-thumb property-thumb-${item.id % 3}" <c:if test="${not empty buildingImageUrl}">style="background-image: linear-gradient(rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0.14)), url('${buildingImageUrl}'); background-size: cover; background-position: center;"</c:if>>
                                     <span class="property-badge">${empty item.serviceFee ? 'Đang mở bán' : 'Sẵn sàng giao dịch'}</span>
                                 </div>
                                 <div class="property-body">

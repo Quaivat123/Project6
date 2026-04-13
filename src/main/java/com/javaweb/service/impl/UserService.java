@@ -111,6 +111,9 @@ public class UserService implements IUserService {
     @Override
     public UserDTO findOneByUserName(String userName) {
         UserEntity userEntity = userRepository.findOneByUserName(userName);
+        if (userEntity == null) {
+            return null;
+        }
         UserDTO userDTO = userConverter.convertToDto(userEntity);
         return userDTO;
     }

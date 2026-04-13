@@ -19,7 +19,24 @@
                 </c:if>
                 <div class="row">
                     <div class="col-lg-6 mb-4 mb-lg-0">
-                        <div class="detail-visual accessory-thumb accessory-thumb-${accessory.id % 4}">
+                        <c:set var="detailImageUrl" value=""/>
+                        <c:if test="${not empty accessory.image}">
+                            <c:choose>
+                                <c:when test="${fn:startsWith(accessory.image, 'http://') || fn:startsWith(accessory.image, 'https://')}">
+                                    <c:set var="detailImageUrl" value="${accessory.image}"/>
+                                </c:when>
+                                <c:when test="${fn:startsWith(accessory.image, '/')}">
+                                    <c:set var="detailImageUrl" value="${pageContext.request.contextPath}${accessory.image}"/>
+                                </c:when>
+                                <c:otherwise>
+                                    <c:set var="detailImageUrl" value="${pageContext.request.contextPath}/images/accessories/${accessory.image}"/>
+                                </c:otherwise>
+                            </c:choose>
+                        </c:if>
+                        <c:if test="${empty detailImageUrl and accessory.productCode == 'PK-008'}">
+                            <c:set var="detailImageUrl" value="${pageContext.request.contextPath}/images/accessories/pk-008.png"/>
+                        </c:if>
+                        <div class="detail-visual accessory-thumb accessory-thumb-${accessory.id % 4}" <c:if test="${not empty detailImageUrl}">style="background-image: linear-gradient(rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.12)), url('${detailImageUrl}'); background-size: cover; background-position: center;"</c:if>>
                             <span class="accessory-tag">${accessory.category}</span>
                             <span class="featured-badge">${accessory.room}</span>
                         </div>
@@ -41,21 +58,28 @@
                                     <small><fmt:formatNumber value="${accessory.originalPrice}" type="number" groupingUsed="true"/> VNĐ</small>
                                 </c:if>
                             </div>
-                            <form action="<c:url value='/phu-kien/gio-hang/them'/>" method="post" class="cart-inline-form">
-                                <input type="hidden" name="accessoryId" value="${accessory.id}"/>
-                                <input type="hidden" name="redirectUrl" value="/phu-kien/${accessory.id}"/>
-                                <div class="form-row align-items-end">
-                                    <div class="col-sm-4 mb-3">
-                                        <label>Số lượng</label>
-                                        <input type="number" min="1" max="${accessory.stock}" name="quantity" class="form-control" value="1"/>
+                            <security:authorize access="isAuthenticated()">
+                                <form action="<c:url value='/phu-kien/gio-hang/them'/>" method="post" class="cart-inline-form">
+                                    <input type="hidden" name="accessoryId" value="${accessory.id}"/>
+                                    <input type="hidden" name="redirectUrl" value="/phu-kien/${accessory.id}"/>
+                                    <div class="form-row align-items-end">
+                                        <div class="col-sm-4 mb-3">
+                                            <label>Số lượng</label>
+                                            <input type="number" min="1" max="${accessory.stock}" name="quantity" class="form-control" value="1"/>
+                                        </div>
+                                        <div class="col-sm-8 mb-3">
+                                            <button type="submit" class="btn btn-success btn-lg btn-block" <c:if test="${accessory.stock == 0}">disabled</c:if>>
+                                                <i class="fa fa-shopping-cart mr-2"></i>${accessory.stock == 0 ? 'Hết hàng' : 'Thêm vào giỏ hàng'}
+                                            </button>
+                                        </div>
                                     </div>
-                                    <div class="col-sm-8 mb-3">
-                                        <button type="submit" class="btn btn-success btn-lg btn-block" <c:if test="${accessory.stock == 0}">disabled</c:if>>
-                                            <i class="fa fa-shopping-cart mr-2"></i>${accessory.stock == 0 ? 'Hết hàng' : 'Thêm vào giỏ hàng'}
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
+                                </form>
+                            </security:authorize>
+                            <security:authorize access="isAnonymous()">
+                                <a class="btn btn-success btn-lg btn-block" href="<c:url value='/login?requiredPurchase'/>">
+                                    <i class="fa fa-sign-in mr-2"></i>Đăng nhập để mua hàng
+                                </a>
+                            </security:authorize>
                         </div>
                     </div>
                 </div>
